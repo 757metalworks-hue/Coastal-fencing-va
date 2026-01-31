@@ -84,8 +84,7 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(26, 37, 47, 0.85), rgba(44, 62, 80, 0.85)),
-                        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&h=900&fit=crop') center/cover;
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #1a252f 100%);
             color: white;
             padding: 6rem 2rem;
             text-align: center;
@@ -1113,6 +1112,11 @@
         let formData = {};
 
         function updateProgress() {
+            if (currentStep > totalSteps) {
+                document.querySelector('.progress-container').style.display = 'none';
+                return;
+            }
+            document.querySelector('.progress-container').style.display = 'block';
             const progress = (currentStep / totalSteps) * 100;
             document.getElementById('progressBar').style.width = progress + '%';
             document.getElementById('progressText').textContent = `Step ${currentStep} of ${totalSteps}`;
@@ -1192,27 +1196,30 @@
             if (formData.timeline === 'ASAP') priority = 'HOT LEAD';
             else if (formData.timeline === 'Just getting quotes') priority = 'LOW';
 
-            var subject = encodeURIComponent('[' + priority + '] New Fence Lead - ' + formData.fullName);
-            var body = encodeURIComponent(
-                'LEAD PRIORITY: ' + priority + '\n' +
-                '============================\n\n' +
-                'NAME: ' + formData.fullName + '\n' +
-                'PHONE: ' + formData.phone + '\n' +
-                'EMAIL: ' + formData.email + '\n' +
-                'ZIP: ' + formData.zipCode + '\n\n' +
-                'FENCE TYPE: ' + (formData.fenceType || 'Not specified') + '\n' +
-                'PROJECT SIZE: ' + (formData.projectSize || 'Not specified') + '\n' +
-                'TIMELINE: ' + (formData.timeline || 'Not specified') + '\n' +
-                'PROPERTY: ' + (formData.propertyType || 'Not specified') + '\n' +
-                'BUDGET: ' + (formData.budget || 'Not specified') + '\n\n' +
-                'NOTES: ' + (formData.comments || 'None') + '\n\n' +
-                'Submitted: ' + new Date().toLocaleString()
-            );
+            // Build URL-encoded form data
+            var params = [
+                '_subject=' + encodeURIComponent('[' + priority + '] New Fence Lead - ' + formData.fullName),
+                'fullName=' + encodeURIComponent(formData.fullName),
+                'phone=' + encodeURIComponent(formData.phone),
+                'email=' + encodeURIComponent(formData.email),
+                'zipCode=' + encodeURIComponent(formData.zipCode),
+                'fenceType=' + encodeURIComponent(formData.fenceType || 'Not specified'),
+                'projectSize=' + encodeURIComponent(formData.projectSize || 'Not specified'),
+                'timeline=' + encodeURIComponent(formData.timeline || 'Not specified'),
+                'propertyType=' + encodeURIComponent(formData.propertyType || 'Not specified'),
+                'budget=' + encodeURIComponent(formData.budget || 'Not specified'),
+                'comments=' + encodeURIComponent(formData.comments || 'None'),
+                'priority=' + encodeURIComponent(priority)
+            ].join('&');
 
-            // Open mailto in a new window so the thank you page still shows
-            window.open('mailto:metal757works@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+            // POST to Formspree silently in background
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'https://formspree.io/f/xzdgnzdy', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.setRequestHeader('Accept', 'application/json');
+            xhr.send(params);
 
-            // Show thank you
+            // Show thank you immediately — don't wait for response
             showStep(7);
         }
 
@@ -1640,10 +1647,15 @@
             </div>
             
             <div class="footer-info">
-                <p style="font-size: 1.05rem; font-weight: 600;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="19747c6d78752e2c2e6e766b726a597e74787075377a7674">[email&#160;protected]</a></p>
+                <p style="font-size: 1.05rem; font-weight: 600;">metal757works@gmail.com</p>
                 <p>Serving Virginia Beach, Norfolk, Chesapeake & Hampton Roads</p>
                 <p>Monday - Saturday: 7am - 7pm | Sunday: By Appointment</p>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 Coastal Fencin
+                <p>© 2026 Coastal Fencing VB. All rights reserved. Licensed & Insured.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
