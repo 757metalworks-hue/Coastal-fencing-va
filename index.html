@@ -1188,24 +1188,31 @@
             formData.zipCode = document.getElementById('zipCode').value;
             formData.comments = document.getElementById('comments').value;
 
-            var body = new FormData();
-            body.append('fenceType', formData.fenceType || 'Not specified');
-            body.append('projectSize', formData.projectSize || 'Not specified');
-            body.append('timeline', formData.timeline || 'Not specified');
-            body.append('propertyType', formData.propertyType || 'Not specified');
-            body.append('budget', formData.budget || 'Not specified');
-            body.append('fullName', formData.fullName);
-            body.append('phone', formData.phone);
-            body.append('email', formData.email);
-            body.append('zipCode', formData.zipCode);
-            body.append('comments', formData.comments || 'None');
-            body.append('_subject', 'New Fence Lead - Coastal Fencing VB');
+            var priority = 'STANDARD';
+            if (formData.timeline === 'ASAP') priority = 'HOT LEAD';
+            else if (formData.timeline === 'Just getting quotes') priority = 'LOW';
 
-            fetch('https://formspree.io/f/xzdgnzdy', {
-                method: 'POST',
-                body: body
-            });
+            var subject = encodeURIComponent('[' + priority + '] New Fence Lead - ' + formData.fullName);
+            var body = encodeURIComponent(
+                'LEAD PRIORITY: ' + priority + '\n' +
+                '============================\n\n' +
+                'NAME: ' + formData.fullName + '\n' +
+                'PHONE: ' + formData.phone + '\n' +
+                'EMAIL: ' + formData.email + '\n' +
+                'ZIP: ' + formData.zipCode + '\n\n' +
+                'FENCE TYPE: ' + (formData.fenceType || 'Not specified') + '\n' +
+                'PROJECT SIZE: ' + (formData.projectSize || 'Not specified') + '\n' +
+                'TIMELINE: ' + (formData.timeline || 'Not specified') + '\n' +
+                'PROPERTY: ' + (formData.propertyType || 'Not specified') + '\n' +
+                'BUDGET: ' + (formData.budget || 'Not specified') + '\n\n' +
+                'NOTES: ' + (formData.comments || 'None') + '\n\n' +
+                'Submitted: ' + new Date().toLocaleString()
+            );
 
+            // Open mailto in a new window so the thank you page still shows
+            window.open('mailto:metal757works@gmail.com?subject=' + subject + '&body=' + body, '_blank');
+
+            // Show thank you
             showStep(7);
         }
 
@@ -1220,8 +1227,55 @@
                 <p>Professional installation of premium fencing materials</p>
             </div>
             <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?w=800&h=600&fit=crop');"></div>
+                <div class="service-card" onclick="document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' })" style="cursor:pointer;">
+                    <div class="service-image" style="background: linear-gradient(180deg, #87CEEB 0%, #E0F0FF 60%, #5a9e3c 60%, #4a8a2c 100%); position:relative; overflow:hidden;">
+                        <svg width="100%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="none" style="position:absolute;top:0;left:0;">
+                            <!-- sky gradient already in bg -->
+                            <!-- Sun -->
+                            <circle cx="340" cy="45" r="30" fill="#f9e876" opacity="0.85"/>
+                            <!-- Clouds -->
+                            <ellipse cx="80" cy="40" rx="45" ry="15" fill="white" opacity="0.8"/>
+                            <ellipse cx="110" cy="35" rx="30" ry="12" fill="white" opacity="0.8"/>
+                            <ellipse cx="220" cy="55" rx="40" ry="13" fill="white" opacity="0.7"/>
+                            <!-- Grass -->
+                            <rect x="0" y="144" width="400" height="96" fill="#5a9e3c"/>
+                            <rect x="0" y="144" width="400" height="12" fill="#6bb84a"/>
+                            <!-- Fence posts (dark brown) -->
+                            <rect x="18" y="60" width="12" height="100" rx="2" fill="#4a3220"/>
+                            <rect x="98" y="60" width="12" height="100" rx="2" fill="#4a3220"/>
+                            <rect x="178" y="60" width="12" height="100" rx="2" fill="#4a3220"/>
+                            <rect x="258" y="60" width="12" height="100" rx="2" fill="#4a3220"/>
+                            <rect x="338" y="60" width="12" height="100" rx="2" fill="#4a3220"/>
+                            <!-- Top rail -->
+                            <rect x="18" y="60" width="332" height="8" rx="2" fill="#5c3d2e"/>
+                            <!-- Bottom rail -->
+                            <rect x="18" y="148" width="332" height="6" rx="2" fill="#5c3d2e"/>
+                            <!-- Planks between posts -->
+                            <rect x="32" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="48" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="64" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="80" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="112" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="128" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="144" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="160" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="192" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="208" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="224" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="240" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="272" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="288" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <rect x="304" y="68" width="14" height="78" fill="#8B5E3C"/><rect x="320" y="68" width="14" height="78" fill="#7a4f30"/>
+                            <!-- Dog-ear pointed tops on planks -->
+                            <polygon points="32,68 39,58 46,68" fill="#8B5E3C"/><polygon points="48,68 55,58 62,68" fill="#7a4f30"/>
+                            <polygon points="64,68 71,58 78,68" fill="#8B5E3C"/><polygon points="80,68 87,58 94,68" fill="#7a4f30"/>
+                            <polygon points="112,68 119,58 126,68" fill="#8B5E3C"/><polygon points="128,68 135,58 142,68" fill="#7a4f30"/>
+                            <polygon points="144,68 151,58 158,68" fill="#8B5E3C"/><polygon points="160,68 167,58 174,68" fill="#7a4f30"/>
+                            <polygon points="192,68 199,58 206,68" fill="#8B5E3C"/><polygon points="208,68 215,58 222,68" fill="#7a4f30"/>
+                            <polygon points="224,68 231,58 238,68" fill="#8B5E3C"/><polygon points="240,68 247,58 254,68" fill="#7a4f30"/>
+                            <polygon points="272,68 279,58 286,68" fill="#8B5E3C"/><polygon points="288,68 295,58 302,68" fill="#7a4f30"/>
+                            <polygon points="304,68 311,58 318,68" fill="#8B5E3C"/><polygon points="320,68 327,58 334,68" fill="#7a4f30"/>
+                            <!-- Post tops (caps) -->
+                            <rect x="16" y="55" width="16" height="6" rx="2" fill="#3d2a1a"/>
+                            <rect x="96" y="55" width="16" height="6" rx="2" fill="#3d2a1a"/>
+                            <rect x="176" y="55" width="16" height="6" rx="2" fill="#3d2a1a"/>
+                            <rect x="256" y="55" width="16" height="6" rx="2" fill="#3d2a1a"/>
+                            <rect x="336" y="55" width="16" height="6" rx="2" fill="#3d2a1a"/>
+                        </svg>
+                    </div>
                     <div class="service-content">
                         <h3>Wood Privacy Fence</h3>
                         <p>Classic cedar and pine fencing for complete backyard privacy and natural beauty.</p>
@@ -1231,12 +1285,64 @@
                             <li>Natural wood aesthetic</li>
                             <li>Can be stained or painted</li>
                         </ul>
-                        <div class="price-starting">Starting at $25/ft</div>
+                        <div class="price-starting">Get a free estimate →</div>
                     </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop');"></div>
+                <div class="service-card" onclick="document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' })" style="cursor:pointer;">
+                    <div class="service-image" style="background: linear-gradient(180deg, #87CEEB 0%, #E0F0FF 60%, #5a9e3c 60%, #4a8a2c 100%); position:relative; overflow:hidden;">
+                        <svg width="100%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="none" style="position:absolute;top:0;left:0;">
+                            <!-- Sun -->
+                            <circle cx="50" cy="45" r="28" fill="#f9e876" opacity="0.85"/>
+                            <!-- Clouds -->
+                            <ellipse cx="200" cy="38" rx="50" ry="14" fill="white" opacity="0.8"/>
+                            <ellipse cx="235" cy="33" rx="32" ry="11" fill="white" opacity="0.8"/>
+                            <ellipse cx="330" cy="50" rx="38" ry="12" fill="white" opacity="0.7"/>
+                            <!-- Grass -->
+                            <rect x="0" y="144" width="400" height="96" fill="#5a9e3c"/>
+                            <rect x="0" y="144" width="400" height="10" fill="#6bb84a"/>
+                            <!-- Vinyl fence - white posts -->
+                            <rect x="20" y="55" width="10" height="105" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+                            <rect x="100" y="55" width="10" height="105" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+                            <rect x="180" y="55" width="10" height="105" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+                            <rect x="260" y="55" width="10" height="105" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+                            <rect x="340" y="55" width="10" height="105" fill="#f0f0f0" stroke="#ccc" stroke-width="1"/>
+                            <!-- Post caps (pyramid shaped) -->
+                            <polygon points="20,55 25,48 30,55" fill="#e8e8e8" stroke="#ccc" stroke-width="0.5"/>
+                            <polygon points="100,55 105,48 110,55" fill="#e8e8e8" stroke="#ccc" stroke-width="0.5"/>
+                            <polygon points="180,55 185,48 190,55" fill="#e8e8e8" stroke="#ccc" stroke-width="0.5"/>
+                            <polygon points="260,55 265,48 270,55" fill="#e8e8e8" stroke="#ccc" stroke-width="0.5"/>
+                            <polygon points="340,55 345,48 350,55" fill="#e8e8e8" stroke="#ccc" stroke-width="0.5"/>
+                            <!-- Top rail -->
+                            <rect x="20" y="62" width="330" height="7" fill="#f5f5f5" stroke="#ccc" stroke-width="0.8"/>
+                            <!-- Bottom rail -->
+                            <rect x="20" y="150" width="330" height="5" fill="#f5f5f5" stroke="#ccc" stroke-width="0.8"/>
+                            <!-- Vertical slats - white with subtle shadow -->
+                            <rect x="32" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="45" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="58" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="71" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="84" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="112" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="125" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="138" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="151" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="164" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="192" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="205" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="218" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="231" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="244" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="272" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="285" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="298" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="311" y="69" width="11" height="81" fill="#f8f8f8" stroke="#ddd" stroke-width="0.5"/>
+                            <rect x="324" y="69" width="11" height="81" fill="#ffffff" stroke="#ddd" stroke-width="0.5"/>
+                            <!-- Background trees -->
+                            <ellipse cx="60" cy="100" rx="22" ry="35" fill="#3d7a2a" opacity="0.4"/>
+                            <ellipse cx="300" cy="95" rx="25" ry="40" fill="#3d7a2a" opacity="0.35"/>
+                        </svg>
+                    </div>
                     <div class="service-content">
                         <h3>Vinyl/PVC Fence</h3>
                         <p>Low-maintenance fencing that never needs painting and lasts for decades.</p>
@@ -1244,14 +1350,94 @@
                             <li>Lifetime durability</li>
                             <li>Multiple color options</li>
                             <li>Never rot or fade</li>
-                            <li>30-year warranty</li>
+                            <li>25+ year lifespan</li>
                         </ul>
-                        <div class="price-starting">Starting at $35/ft</div>
+                        <div class="price-starting">Get a free estimate →</div>
                     </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&h=600&fit=crop');"></div>
+                <div class="service-card" onclick="document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' })" style="cursor:pointer;">
+                    <div class="service-image" style="background: linear-gradient(180deg, #7ab8d9 0%, #c8e4f0 55%, #5a9e3c 55%, #4a8a2c 100%); position:relative; overflow:hidden;">
+                        <svg width="100%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="none" style="position:absolute;top:0;left:0;">
+                            <!-- Clouds -->
+                            <ellipse cx="100" cy="35" rx="48" ry="14" fill="white" opacity="0.75"/>
+                            <ellipse cx="280" cy="45" rx="42" ry="13" fill="white" opacity="0.7"/>
+                            <!-- Grass -->
+                            <rect x="0" y="132" width="400" height="108" fill="#5a9e3c"/>
+                            <rect x="0" y="132" width="400" height="10" fill="#6bb84a"/>
+                            <!-- Metal posts (galvanized silver) -->
+                            <rect x="15" y="50" width="8" height="100" fill="#b0b8c0" stroke="#8a9098" stroke-width="1"/>
+                            <rect x="95" y="50" width="8" height="100" fill="#b0b8c0" stroke="#8a9098" stroke-width="1"/>
+                            <rect x="175" y="50" width="8" height="100" fill="#b0b8c0" stroke="#8a9098" stroke-width="1"/>
+                            <rect x="255" y="50" width="8" height="100" fill="#b0b8c0" stroke="#8a9098" stroke-width="1"/>
+                            <rect x="335" y="50" width="8" height="100" fill="#b0b8c0" stroke="#8a9098" stroke-width="1"/>
+                            <!-- Top rail -->
+                            <rect x="15" y="50" width="328" height="6" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <!-- Bottom rail -->
+                            <rect x="15" y="145" width="328" height="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <!-- Chain link diamond pattern - using repeated diamond shapes -->
+                            <!-- Row 1 -->
+                            <polygon points="30,70 42,82 30,94 18,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="54,70 66,82 54,94 42,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="78,70 90,82 78,94 66,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="102,70 114,82 102,94 90,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="126,70 138,82 126,94 114,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="150,70 162,82 150,94 138,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="174,70 186,82 174,94 162,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="198,70 210,82 198,94 186,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="222,70 234,82 222,94 210,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="246,70 258,82 246,94 234,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="270,70 282,82 270,94 258,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="294,70 306,82 294,94 282,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="318,70 330,82 318,94 306,82" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <!-- Row 2 (offset) -->
+                            <polygon points="42,82 54,94 42,106 30,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="66,82 78,94 66,106 54,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="90,82 102,94 90,106 78,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="114,82 126,94 114,106 102,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="138,82 150,94 138,106 126,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="162,82 174,94 162,106 150,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="186,82 198,94 186,106 174,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="210,82 222,94 210,106 198,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="234,82 246,94 234,106 222,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="258,82 270,94 258,106 246,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="282,82 294,94 282,106 270,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="306,82 318,94 306,106 294,94" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <!-- Row 3 -->
+                            <polygon points="30,94 42,106 30,118 18,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="54,94 66,106 54,118 42,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="78,94 90,106 78,118 66,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="102,94 114,106 102,118 90,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="126,94 138,106 126,118 114,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="150,94 162,106 150,118 138,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="174,94 186,106 174,118 162,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="198,94 210,106 198,118 186,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="222,94 234,106 222,118 210,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="246,94 258,106 246,118 234,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="270,94 282,106 270,118 258,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="294,94 306,106 294,118 282,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="318,94 330,106 318,118 306,106" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <!-- Row 4 (offset) -->
+                            <polygon points="42,106 54,118 42,130 30,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="66,106 78,118 66,130 54,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="90,106 102,118 90,130 78,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="114,106 126,118 114,130 102,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="138,106 150,118 138,130 126,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="162,106 174,118 162,130 150,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="186,106 198,118 186,130 174,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="210,106 222,118 210,130 198,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="234,106 246,118 234,130 222,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="258,106 270,118 258,130 246,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="282,106 294,118 282,130 270,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <polygon points="306,106 318,118 306,130 294,118" fill="none" stroke="#a8b0b8" stroke-width="1.2"/>
+                            <!-- Post tops (round caps) -->
+                            <circle cx="19" cy="49" r="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <circle cx="99" cy="49" r="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <circle cx="179" cy="49" r="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <circle cx="259" cy="49" r="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                            <circle cx="339" cy="49" r="5" fill="#c8cdd2" stroke="#9aa0a6" stroke-width="0.8"/>
+                        </svg>
+                    </div>
                     <div class="service-content">
                         <h3>Chain Link Fence</h3>
                         <p>Affordable and durable security fencing for residential and commercial properties.</p>
@@ -1261,12 +1447,75 @@
                             <li>Minimal maintenance</li>
                             <li>Fast installation</li>
                         </ul>
-                        <div class="price-starting">Starting at $15/ft</div>
+                        <div class="price-starting">Get a free estimate →</div>
                     </div>
                 </div>
 
-                <div class="service-card">
-                    <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800&h=600&fit=crop');"></div>
+                <div class="service-card" onclick="document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' })" style="cursor:pointer;">
+                    <div class="service-image" style="background: linear-gradient(180deg, #6a9fbf 0%, #b8dcea 55%, #5a9e3c 55%, #4a8a2c 100%); position:relative; overflow:hidden;">
+                        <svg width="100%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="none" style="position:absolute;top:0;left:0;">
+                            <!-- Sun -->
+                            <circle cx="360" cy="40" r="25" fill="#f9e876" opacity="0.8"/>
+                            <!-- Clouds -->
+                            <ellipse cx="120" cy="32" rx="44" ry="13" fill="white" opacity="0.75"/>
+                            <ellipse cx="240" cy="42" rx="38" ry="12" fill="white" opacity="0.7"/>
+                            <!-- Grass -->
+                            <rect x="0" y="132" width="400" height="108" fill="#5a9e3c"/>
+                            <rect x="0" y="132" width="400" height="10" fill="#6bb84a"/>
+                            <!-- Background hedge/bushes -->
+                            <ellipse cx="80" cy="118" rx="35" ry="18" fill="#3d6b2a" opacity="0.5"/>
+                            <ellipse cx="200" cy="120" rx="40" ry="16" fill="#3d6b2a" opacity="0.45"/>
+                            <ellipse cx="320" cy="117" rx="32" ry="19" fill="#3d6b2a" opacity="0.5"/>
+                            <!-- Aluminum fence - dark charcoal/black color -->
+                            <!-- Top horizontal rail -->
+                            <rect x="12" y="72" width="376" height="5" fill="#2c2c2c"/>
+                            <!-- Bottom horizontal rail -->
+                            <rect x="12" y="135" width="376" height="4" fill="#2c2c2c"/>
+                            <!-- Middle decorative rail -->
+                            <rect x="12" y="104" width="376" height="3" fill="#3a3a3a"/>
+                            <!-- Posts (thicker, square) -->
+                            <rect x="10" y="58" width="10" height="86" fill="#222222"/>
+                            <rect x="90" y="58" width="10" height="86" fill="#222222"/>
+                            <rect x="170" y="58" width="10" height="86" fill="#222222"/>
+                            <rect x="250" y="58" width="10" height="86" fill="#222222"/>
+                            <rect x="330" y="58" width="10" height="86" fill="#222222"/>
+                            <!-- Post caps (decorative finials) -->
+                            <rect x="12" y="54" width="6" height="6" fill="#1a1a1a"/>
+                            <rect x="92" y="54" width="6" height="6" fill="#1a1a1a"/>
+                            <rect x="172" y="54" width="6" height="6" fill="#1a1a1a"/>
+                            <rect x="252" y="54" width="6" height="6" fill="#1a1a1a"/>
+                            <rect x="332" y="54" width="6" height="6" fill="#1a1a1a"/>
+                            <!-- Vertical pickets with spear tops -->
+                            <!-- Spear top shape: narrow pointed top -->
+                            <polygon points="24,58 27,48 30,58" fill="#2c2c2c"/><rect x="24" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="37,58 40,48 43,58" fill="#2c2c2c"/><rect x="37" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="50,58 53,48 56,58" fill="#2c2c2c"/><rect x="50" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="63,58 66,48 69,58" fill="#2c2c2c"/><rect x="63" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="76,58 79,48 82,58" fill="#2c2c2c"/><rect x="76" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="104,58 107,48 110,58" fill="#2c2c2c"/><rect x="104" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="117,58 120,48 123,58" fill="#2c2c2c"/><rect x="117" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="130,58 133,48 136,58" fill="#2c2c2c"/><rect x="130" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="143,58 146,48 149,58" fill="#2c2c2c"/><rect x="143" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="156,58 159,48 162,58" fill="#2c2c2c"/><rect x="156" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="184,58 187,48 190,58" fill="#2c2c2c"/><rect x="184" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="197,58 200,48 203,58" fill="#2c2c2c"/><rect x="197" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="210,58 213,48 216,58" fill="#2c2c2c"/><rect x="210" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="223,58 226,48 229,58" fill="#2c2c2c"/><rect x="223" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="236,58 239,48 242,58" fill="#2c2c2c"/><rect x="236" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="264,58 267,48 270,58" fill="#2c2c2c"/><rect x="264" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="277,58 280,48 283,58" fill="#2c2c2c"/><rect x="277" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="290,58 293,48 296,58" fill="#2c2c2c"/><rect x="290" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="303,58 306,48 309,58" fill="#2c2c2c"/><rect x="303" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="316,58 319,48 322,58" fill="#2c2c2c"/><rect x="316" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="344,58 347,48 350,58" fill="#2c2c2c"/><rect x="344" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="357,58 360,48 363,58" fill="#2c2c2c"/><rect x="357" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <polygon points="370,58 373,48 376,58" fill="#2c2c2c"/><rect x="370" y="58" width="6" height="77" fill="#2c2c2c"/>
+                            <!-- Subtle highlight on pickets for metallic look -->
+                            <rect x="25" y="58" width="1" height="77" fill="#444" opacity="0.6"/>
+                            <rect x="38" y="58" width="1" height="77" fill="#444" opacity="0.6"/>
+                            <rect x="51" y="58" width="1" height="77" fill="#444" opacity="0.6"/>
+                        </svg>
+                    </div>
                     <div class="service-content">
                         <h3>Aluminum/Metal Fence</h3>
                         <p>Elegant wrought-iron appearance with rust-resistant aluminum construction.</p>
@@ -1276,7 +1525,7 @@
                             <li>Virtually maintenance-free</li>
                             <li>Lifetime durability</li>
                         </ul>
-                        <div class="price-starting">Starting at $30/ft</div>
+                        <div class="price-starting">Get a free estimate →</div>
                     </div>
                 </div>
             </div>
